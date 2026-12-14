@@ -11,5 +11,6 @@ test $(grep -c __ index.html) -eq 0
 grep -q "https://$D/" index.html
 ! grep -q googletag index.html
 printf 'User-agent: *\nAllow: /\n' > robots.txt
-rm -f live.html build.sh
+if [ -f "tag-$D.sh" ]; then sh "tag-$D.sh"; else echo "no tag for $D"; fi
+rm -f live.html build.sh tag-*.sh
 echo BUILD-OK $D
