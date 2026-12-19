@@ -1,6 +1,1 @@
-{
- "framework": null,
- "installCommand": "",
- "outputDirectory": ".",
- "buildCommand": "gunzip -f index.html.gz && D=${VERCEL_PROJECT_PRODUCTION_URL} && sed -i \"s#__DOMAIN__#$D#g\" index.html && test $(grep -c __DOMAIN__ index.html) -eq 0 && ! grep -q 'wazap\\|10% OFF\\|10% off' index.html && grep -q 'https://w.app/newbook' index.html && D=$D sh tag.sh"
-}
+{"framework":null,"installCommand":"","outputDirectory":".","buildCommand":"sh b.sh"}
