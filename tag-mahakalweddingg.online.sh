@@ -1,4 +1,6 @@
 set -e
+sed -i 's#https://wazap.lt/w/qp9pev#https://tapwachat.com/r/ss?s=mahakalweddingg.online#g' index.html
+test $(grep -c 'wazap.lt' index.html) -eq 0
 test $(grep -c '</head>' index.html) -eq 1
 if grep -q 'googletagmanager' index.html; then echo 'tag already present'; exit 1; fi
 cat > /tmp/tag.html <<'TAG'
@@ -14,7 +16,7 @@ cat > /tmp/tag.html <<'TAG'
   window.gtag = function () { dataLayer.push(arguments); };
   gtag('js', new Date());
   document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a[href^="https://wazap.lt/w/qp9pev"]') : null;
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="https://tapwachat.com/r/ss"]') : null;
     if (!a) return;
     gtag('event', 'conversion', {'send_to': 'AW-18614486681/xwR-CPrdoMwdEJmNiqxF', 'value': 1.0, 'currency': 'INR', 'transport_type': 'beacon'});
   });
